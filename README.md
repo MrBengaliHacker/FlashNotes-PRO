@@ -8,7 +8,7 @@
 ![Status](https://img.shields.io/badge/Status-Live-success)
 
 🎯 **Live Demo:**  
-👉 _Coming soon_
+👉 https://mrbengalihacker.github.io/FlashNotes-PRO/
 
 ---
 
