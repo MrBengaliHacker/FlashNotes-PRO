@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FlashNotes PRO</title>
+
+  <!-- Font -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div id="app" aria-label="FlashNotes PRO application">
+
+    <!-- HEADER -->
+    <header class="app-header" role="banner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1 class="title">FlashNotes <span>PRO</span></h1>
+          <p class="subtitle">Your small powerful note workspace</p>
+        </div>
+      </div>
+
+      <nav class="header-actions" aria-label="App actions">
+        <button id="themeToggle" class="btn ghost" aria-pressed="false">☀ Light Mode</button>
+        <button id="exportJSON" class="btn primary">Export JSON</button>
+        <button id="exportTXT" class="btn primary">Export TXT</button>
+      </nav>
+    </header>
+
+    <!-- TOOLBAR -->
+    <section id="toolbar" class="toolbar" aria-label="Search and sorting tools">
+      <div class="search-area">
+        <label for="searchBar" class="visually-hidden">Search notes</label>
+        <div class="search-input-wrap">
+          <input
+            id="searchBar"
+            type="search"
+            placeholder="Search notes or tags — press / to focus"
+            aria-label="Search notes"
+          />
+          <button id="resetFilter" class="btn ghost touch-clear" aria-label="Clear search">Clear</button>
+        </div>
+        <div id="searchCount" class="search-count" aria-live="polite">&nbsp;</div>
+      </div>
+
+      <div class="sort-area">
+        <label for="sortSelect" class="visually-hidden">Sort notes</label>
+        <select id="sortSelect" aria-label="Sort notes">
+          <option value="pinned">Pinned first</option>
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="color">Group by color</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- NOTE INPUT -->
+    <section id="note-input" class="note-input" aria-label="Create a new note">
+      <div id="colorPicker" class="color-picker" role="radiogroup" aria-label="Note color">
+        <button class="color-btn selected" data-color="#fff8b0" role="radio" aria-checked="true" title="Yellow"></button>
+        <button class="color-btn" data-color="#ffb5b5" role="radio" aria-checked="false" title="Red"></button>
+        <button class="color-btn" data-color="#b5ffcb" role="radio" aria-checked="false" title="Green"></button>
+        <button class="color-btn" data-color="#b5d8ff" role="radio" aria-checked="false" title="Blue"></button>
+        <button class="color-btn" data-color="#e5b5ff" role="radio" aria-checked="false" title="Purple"></button>
+      </div>
+
+      <label class="visually-hidden" for="noteText">Note text</label>
+      <textarea id="noteText" rows="4" placeholder="Write your note..." aria-label="Note text"></textarea>
+
+      <label class="visually-hidden" for="noteTag">Note tag</label>
+      <input id="noteTag" type="text" placeholder="Add a tag (optional) e.g., #idea" aria-label="Note tag" />
+
+      <div class="input-footer">
+        <button id="addNoteBtn" class="btn primary"> Add Note</button>
+        <button id="saveDraftBtn" class="btn ghost">Save draft</button>
+      </div>
+
+      <p class="hint">
+        Tip: Press <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to add. Use <code>#tags</code> for quick filtering.
+      </p>
+    </section>
+
+    <!-- NOTES -->
+    <section id="notes-section" class="notes-section" aria-label="Notes">
+      <h2 class="section-title">Pinned</h2>
+      <div id="pinned-container" class="notes-grid" role="list" aria-live="polite"></div>
+
+      <h2 class="section-title">All notes</h2>
+      <div id="notes-container" class="notes-grid" role="list" aria-live="polite">
+        <div id="emptyMsg" class="empty" role="status">
+          <div class="empty-inner">
+            <div class="emoji">📝</div>
+            No notes yet. Start writing!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SNACKBAR -->
+    <div id="snackbar" class="snackbar" role="status" aria-live="polite" hidden>
+      <span id="snackMsg"></span>
+      <button id="snackUndo" class="btn primary small">Undo</button>
+    </div>
+
+    <!-- EDIT MODAL -->
+    <div id="modal-backdrop" class="modal-backdrop" hidden>
+      <div id="modal" class="modal" role="dialog" aria-modal="true" aria-label="Edit note">
+        <header>
+          <h3>Edit note</h3>
+          <button id="modalClose" class="btn ghost" aria-label="Close dialog">Close</button>
+        </header>
+
+        <textarea id="modal-textarea" rows="8" aria-label="Edit note text"></textarea>
+
+        <div class="modal-actions">
+          <button id="modalCancel" class="btn ghost">Cancel</button>
+          <button id="modalSave" class="btn primary">Save</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+    <footer class="footer" role="contentinfo">
+      <div class="footer-inner">
+        <div class="footer-left">
+          <div class="brand-mini">FlashNotes <span>PRO</span></div>
+          <div class="footer-meta">© 2025 FlashNotes Inc. All rights reserved.</div>
+        </div>
+
+        <div class="footer-center">
+          <a href="#" class="footer-link">Privacy</a>
+          <a href="#" class="footer-link">Terms</a>
+          <a href="#" class="footer-link">Contact</a>
+        </div>
+
+        <div class="footer-right">
+          <span class="footer-version">v1.0.0</span>
+          <a href="https://github.com" class="footer-link" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </footer>
+
+  <!-- App Script -->
+  <script src="app.js" defer></script>
+</body>
+</html>
